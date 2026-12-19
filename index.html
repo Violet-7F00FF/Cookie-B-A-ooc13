@@ -185,8 +185,9 @@ textarea:focus,.npcpick input:focus,.field input[type=text]:focus{outline:none;b
 .bk{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
 .bk .t{display:flex;align-items:center;justify-content:flex-start;gap:7px;text-align:left}
 .bk .t .no{flex:none}
-.bk .t .no{width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.bk .t .no.sec{background:#3b332c}
+.bk .t .no{width:20px;height:20px;border-radius:50%;background:none;color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.bk .t .no.sec{background:none}
+.bk .t .no svg{display:block}
 .bk .t b{font-size:14px;font-weight:800;flex:1;min-width:0}
 .bk .t span{font-size:10.5px;color:var(--acc);font-weight:700;flex:none}
 .bk{text-align:left}
@@ -1127,7 +1128,7 @@ async function renderPNG(btn, html, W, fname){
 function bookCards(){
   const list = spotList();
   const card = (k, no, sec) => { const it = D.items[k], who = whoName(it.who), col = whoColor(it.who);
-    return `<div class="bk"><div class="t"><span class="no${sec ? ' sec' : ''}">${no}</span><b>${esc(it.item)}</b><span>${esc(sec ? `비밀 · ${SEC[2]}` : spotName(k))}</span></div>${it.story ? `<p>${esc(it.story)}</p>` : ''}${it.line ? `<div class="q" style="--qc:${col}">${who ? `<em><i></i>${esc(who)}</em>` : ''}“${esc(it.line)}”</div>` : ''}</div>`; };
+    return `<div class="bk"><div class="t"><span class="no${sec ? ' sec' : ''}"><svg viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="10" fill="${sec ? '#3b332c' : '#d4704b'}"/><text x="10" y="13.5" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="10.5" font-weight="800" fill="#fff">${no}</text></svg></span><b>${esc(it.item)}</b><span>${esc(sec ? `비밀 · ${SEC[2]}` : spotName(k))}</span></div>${it.story ? `<p>${esc(it.story)}</p>` : ''}${it.line ? `<div class="q" style="--qc:${col}">${who ? `<em><i></i>${esc(who)}</em>` : ''}“${esc(it.line)}”</div>` : ''}</div>`; };
   return `<div class="book">${list.map((s,i)=>card(s.k, i+1, false)).join('')}${D.items['비밀'] ? card('비밀', '!', true) : ''}</div>`;
 }
 const fileBase = () => `우리집_${SET.pc}_${SET.npc}`;
